@@ -33,7 +33,7 @@ export default ({
         魚料の小屋
       </h1>
       <p style="font-size: 1.3rem;">
-        啥都有
+        你喜欢百合吗 好巧 我也喜欢
       </p>
     </div>
   </div>
