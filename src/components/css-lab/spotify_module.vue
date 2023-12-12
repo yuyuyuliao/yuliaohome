@@ -40,20 +40,23 @@ export default ({
     }
   },
   methods: {
+    music_play() {
+      const audioPlayer = this.$refs.audioPlayer
+      audioPlayer.volume = this.default_volume;
+      audioPlayer.play();
+      this.isPlaying = true;
+      this.rotateImage();
+    },
+    music_pause() {
+      const audioPlayer = this.$refs.audioPlayer
+      audioPlayer.pause();
+      this.isPlaying = false;
+    },
     togglePlay() {
-      const audioPlayer = this.$refs.audioPlayer;
-      this.$refs.audioPlayer.volume = this.default_volume;
       if (this.isPlaying) {
-        // 暂停音乐
-        audioPlayer.pause();
-        this.isPlaying = false;
+        this.music_pause()
       } else {
-        // 播放音乐
-        audioPlayer.play();
-        this.isPlaying = true;
-
-        // 旋转图片
-        this.rotateImage();
+        this.music_play()
       }
     },
     rotateImage() {
@@ -69,6 +72,9 @@ export default ({
 
       rotate.call(this);
     }
+  },
+  mounted() {
+    this.music_play()
   }
 })
 </script>
