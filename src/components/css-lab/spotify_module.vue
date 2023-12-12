@@ -12,8 +12,8 @@
         <div class="animate-music-bar-3 bg-spotify"></div>
         <div class="animate-music-bar-4 bg-spotify"></div>
       </div>
-      <audio ref="audioPlayer" controls style="display: none;" @loadedmetadata="music_play">
-        <source src="../../assets/ヒバナ.mp3" type="audio/mp3" >
+      <audio ref="audioPlayer" controls style="display: none;" @ended="resetAudio">
+        <source src="../../assets/ヒバナ.mp3" type="audio/mp3">
       </audio>
       <a class="text-spotify" href="https://open.spotify.com/track/3g2jMbl3XTP0k0cYb5rN6p?si=6c7f5c22b1484073"
          target="_blank" rel="noopener noreferrer" title="ヒバナ">
@@ -42,6 +42,7 @@ export default ({
   methods: {
     music_play() {
       const audioPlayer = this.$refs.audioPlayer
+      audioPlayer.muted = false;
       audioPlayer.volume = this.default_volume;
       audioPlayer.play();
       this.isPlaying = true;
@@ -58,6 +59,12 @@ export default ({
       } else {
         this.music_play()
       }
+    },
+    resetAudio() {
+      // 在音频结束时重置当前时间，实现循环播放
+      const audioPlayer = this.$refs.audioPlayer;
+      audioPlayer.currentTime = 0;
+      audioPlayer.play();
     },
     rotateImage() {
       const musicImage = this.$refs.musicImage;
