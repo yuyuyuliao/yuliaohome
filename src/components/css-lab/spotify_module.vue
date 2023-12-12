@@ -12,13 +12,19 @@
         <div class="animate-music-bar-3 bg-spotify"></div>
         <div class="animate-music-bar-4 bg-spotify"></div>
       </div>
+      <audio ref="audioPlayer" controls style="display: none;">
+        <source src="../../assets/ヒバナ.mp3" type="audio/mp3">
+      </audio>
       <a class="text-spotify" href="https://open.spotify.com/track/3g2jMbl3XTP0k0cYb5rN6p?si=6c7f5c22b1484073"
          target="_blank" rel="noopener noreferrer" title="ヒバナ">
         ヒバナ</a>
       <img
           alt="Icon"
-          class="logo"
+          class="music-logo"
           src="../../assets/spotify_cover.png"
+          ref="musicImage"
+          @click="togglePlay"
+          :style="{ transform: `rotate(${rotation}deg)` }"
       />
     </div>
   </div>
@@ -26,8 +32,43 @@
 <script>
 export default ({
   name: 'SpotifyModule',
-  setup() {
-    return {}
+  data() {
+    return {
+      default_volume: 0.1,
+      rotation: 0,
+      isPlaying: false,
+    }
+  },
+  methods: {
+    togglePlay() {
+      const audioPlayer = this.$refs.audioPlayer;
+      this.$refs.audioPlayer.volume = this.default_volume;
+      if (this.isPlaying) {
+        // 暂停音乐
+        audioPlayer.pause();
+        this.isPlaying = false;
+      } else {
+        // 播放音乐
+        audioPlayer.play();
+        this.isPlaying = true;
+
+        // 旋转图片
+        this.rotateImage();
+      }
+    },
+    rotateImage() {
+      const musicImage = this.$refs.musicImage;
+
+      function rotate() {
+        this.rotation += 1;
+        musicImage.style.transform = `rotate(${this.rotation}deg)`;
+        if (this.isPlaying) {
+          requestAnimationFrame(rotate.bind(this));
+        }
+      }
+
+      rotate.call(this);
+    }
   }
 })
 </script>
@@ -108,7 +149,7 @@ export default ({
   font-size: 20px;
 }
 
-.logo {
+.music-logo {
   width: 35px; /* 根据需要调整图标的大小 */
   height: 35px;
   border-radius: 20px;
