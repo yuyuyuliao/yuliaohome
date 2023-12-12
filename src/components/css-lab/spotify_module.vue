@@ -12,8 +12,8 @@
         <div class="animate-music-bar-3 bg-spotify"></div>
         <div class="animate-music-bar-4 bg-spotify"></div>
       </div>
-      <audio ref="audioPlayer" controls style="display: none;">
-        <source src="../../assets/ヒバナ.mp3" type="audio/mp3">
+      <audio ref="audioPlayer" controls style="display: none;" @loadedmetadata="music_play">
+        <source src="../../assets/ヒバナ.mp3" type="audio/mp3" >
       </audio>
       <a class="text-spotify" href="https://open.spotify.com/track/3g2jMbl3XTP0k0cYb5rN6p?si=6c7f5c22b1484073"
          target="_blank" rel="noopener noreferrer" title="ヒバナ">
@@ -72,9 +72,6 @@ export default ({
 
       rotate.call(this);
     }
-  },
-  mounted() {
-    this.music_play()
   }
 })
 </script>
