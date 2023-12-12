@@ -18,8 +18,7 @@
   </div>
   <div class="main_blog">
     <div class="blog_list">
-      <div class="blog-list">
-      </div>
+      <CssLab></CssLab>
     </div>
     <div class="blog_info">
       <a-card hoverable style="width: 300px; cursor: default;" class="info_card">
@@ -59,15 +58,11 @@
         </div>
         <div class="category">
           <ul class="category-list">
-            <li class="category-item">
-              <a href="/" class="">
-                <span class="category-name">客厅</span>
-              </a>
+            <li class="category-item" @click="to_home">
+              <span class="category-name">客厅</span>
             </li>
-            <li class="category-item">
-              <a href="/" class="">
-                <span class="category-name">CSS实验室</span>
-              </a>
+            <li class="category-item" @click="to_css">
+              <span class="category-name">CSS实验室</span>
             </li>
           </ul>
         </div>
@@ -78,7 +73,7 @@
             Tags
           </h3>
         </div>
-        <div class="tags">
+        <div v-if="state.if_home" class="tags" id="home_tags">
           <span class="tag" style="background-color: rgb(31,19,229);">音游</span>
           <span class="tag" style="background-color: rgb(90,208,103);">LOL</span>
           <span class="tag" style="background-color: rgb(90,208,103);">柑橘</span>
@@ -99,6 +94,13 @@
           <span class="tag" style="background-color: rgb(255,152,129);">游戏王</span>
           <span class="tag" style="background-color: rgb(102,151,253);">ocg</span>
         </div>
+        <div v-if="state.if_css" class="tags" id="css_tags">
+          <span class="tag" style="background-color: rgb(31,19,229);">按钮</span>
+          <span class="tag" style="background-color: rgb(90,208,103);">雨水</span>
+          <span class="tag" style="background-color: rgb(90,208,103);">柑橘</span>
+          <span class="tag" style="background-color: rgb(33,37,30);">LCK</span>
+          <span class="tag" style="background-color: rgba(107,27,150,0.52);">arcaea</span>
+        </div>
       </a-card>
     </div>
   </div>
@@ -106,12 +108,22 @@
 
 <script>
 import SpotifyModule from "@/components/css-lab/spotify_module.vue";
+import CssLab from "@/components/css_lab.vue";
+import {reactive} from "vue";
+
 export default ({
-  components:{
-    SpotifyModule
+  components: {
+    SpotifyModule,
+    CssLab
   },
   name: 'HomePage',
   setup() {
+    const state = reactive({
+          if_css: false,
+          if_home: true
+        }
+    )
+
     function to_bilibili() {
       window.open("https://space.bilibili.com/29963100")
     }
@@ -124,16 +136,29 @@ export default ({
       window.open("https://github.com/yuyuyuliao")
     }
 
+    function to_home() {
+      state.if_home = true
+      state.if_css = false
+    }
+
+    function to_css() {
+      state.if_css = true
+      state.if_home = false
+    }
+
     return {
       to_bilibili,
       to_twitter,
-      to_github
+      to_github,
+      state,
+      to_home,
+      to_css
     }
   }
 });
 </script>
 <style scoped>
-a {
+span {
   text-decoration: none;
   user-select: none;
 }
@@ -192,8 +217,9 @@ header {
   align-items: flex-start;
   margin: 20px auto 0;
   padding: 0 20px;
-  max-width: 1300px;
+  max-width: 1500px;
   user-select: none;
+//justify-content: space-between;
 }
 
 .logo {
@@ -283,11 +309,16 @@ header {
   border-radius: .25rem;
   box-shadow: 0 1px 8px 0 rgba(0, 0, 0, 0.1);
   width: 100%;
+  cursor: pointer;
 }
 
-.category-item a {
+.category-item span {
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+
+.blog_list {
+  width: 80%;
 }
 </style>
