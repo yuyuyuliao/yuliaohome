@@ -1,29 +1,3 @@
-<script>
-
-export default ({
-  name: 'HomePage',
-  setup() {
-    function to_bilibili() {
-      window.open("https://space.bilibili.com/29963100")
-    }
-
-    function to_twitter() {
-      window.open("https://twitter.com/CHIERI_OGATA_")
-    }
-
-    function to_github() {
-      window.open("https://github.com/yuyuyuliao")
-    }
-
-    return {
-      to_bilibili,
-      to_twitter,
-      to_github
-    }
-  }
-});
-</script>
-
 <template>
   <header class="navbar">
     <a href="/homePage" aria-current="page">
@@ -58,6 +32,9 @@ export default ({
           <h3 class="name">
             魚料
           </h3>
+          <div>
+            <SpotifyModule></SpotifyModule>
+          </div>
           <ul class="social-links">
             <li class="social-item">
               <img class="bilibili" @click="to_bilibili" src="@/assets/Bilibili.svg" alt="SVG Image" width="30"
@@ -102,20 +79,22 @@ export default ({
           </h3>
         </div>
         <div class="tags">
+          <span class="tag" style="background-color: rgb(31,19,229);">音游</span>
           <span class="tag" style="background-color: rgb(90,208,103);">LOL</span>
+          <span class="tag" style="background-color: rgb(90,208,103);">柑橘</span>
           <span class="tag" style="background-color: rgb(33,37,30);">LCK</span>
+          <span class="tag" style="background-color: rgba(107,27,150,0.52);">arcaea</span>
           <span class="tag" style="background-color: rgb(255,0,0);">T1</span>
           <span class="tag" style="background-color: rgb(255,150,11);">百合</span>
-          <span class="tag" style="background-color: rgb(55,116,185);">安達としまむら</span>
           <span class="tag" style="background-color: rgba(81,65,154,0.92);">やがて君になる</span>
-          <span class="tag" style="background-color: rgba(0,176,72,0.91);">週に一度クラスメイトを買う話</span>
+          <span class="tag" style="background-color: rgb(90,208,103);">citurs</span>
           <span class="tag" style="background-color: rgb(192,14,111);">アイドルマスター</span>
           <span class="tag" style="background-color: rgb(255,34,166);">cgss</span>
           <span class="tag" style="background-color: rgb(145,61,61);">mltd</span>
           <span class="tag" style="background-color: rgb(108,31,255);">shiny colors</span>
-          <span class="tag" style="background-color: rgb(31,19,229);">音游</span>
-          <span class="tag" style="background-color: rgba(107,27,150,0.52);">arcaea</span>
+          <span class="tag" style="background-color: rgba(0,176,72,0.91);">週に一度クラスメイトを買う話</span>
           <span class="tag" style="background-color: rgba(69,183,255,0.58);">maimai</span>
+          <span class="tag" style="background-color: rgb(55,116,185);">安達としまむら</span>
           <span class="tag" style="background-color: rgb(51,255,183);">rotaeno</span>
           <span class="tag" style="background-color: rgb(255,152,129);">游戏王</span>
           <span class="tag" style="background-color: rgb(102,151,253);">ocg</span>
@@ -125,7 +104,34 @@ export default ({
   </div>
 </template>
 
+<script>
+import SpotifyModule from "@/components/css-lab/spotify_module.vue";
+export default ({
+  components:{
+    SpotifyModule
+  },
+  name: 'HomePage',
+  setup() {
+    function to_bilibili() {
+      window.open("https://space.bilibili.com/29963100")
+    }
 
+    function to_twitter() {
+      window.open("https://twitter.com/CHIERI_OGATA_")
+    }
+
+    function to_github() {
+      window.open("https://github.com/yuyuyuliao")
+    }
+
+    return {
+      to_bilibili,
+      to_twitter,
+      to_github
+    }
+  }
+});
+</script>
 <style scoped>
 a {
   text-decoration: none;
