@@ -51,8 +51,7 @@ export default ({
   height: 450px;
   display: flex;
   justify-content: center;
-  //align-items: center;
-  background: #1b1b1b;
+  background: inherit;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
