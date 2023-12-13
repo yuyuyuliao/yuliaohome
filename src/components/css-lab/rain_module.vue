@@ -1,10 +1,8 @@
 <template>
-  <body>
   <div class="container">
     <div class="cloud">
     </div>
   </div>
-  </body>
 </template>
 <script>
 export default ({
@@ -46,30 +44,19 @@ export default ({
 })
 </script>
 <style scoped>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  background: #1b1b1b;
-}
 
 .container {
   position: relative;
   width: 100%;
-  height: 400px;
+  height: 450px;
   display: flex;
   justify-content: center;
+  background: inherit;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .container .cloud {
+  top:25%;
   position: relative;
   width: 320px;
   height: 100px;
@@ -109,7 +96,7 @@ body {
   z-index: 1000;
 }
 
-/deep/.drop {
+/deep/ .drop {
   position: absolute;
   top: 40px;
   width: 2px;
@@ -123,13 +110,13 @@ body {
     transform: translateY(0) scaleY(1);
   }
   70% {
-    transform: translateY(360px) scaleY(1);
+    transform: translateY(250px) scaleY(1);
   }
   80% {
-    transform: translateY(360px) scaleY(0.2);
+    transform: translateY(250px) scaleY(0.2);
   }
   100% {
-    transform: translateY(360px) scaleY(0) scaleX(15);
+    transform: translateY(250px) scaleY(0) scaleX(15);
   }
 }
 </style>
