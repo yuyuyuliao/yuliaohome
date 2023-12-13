@@ -2,13 +2,6 @@
   <body>
   <div class="container">
     <div class="cloud">
-      <div class="drop" style="left:1px;width:1px;height: 20px;animationDuration: 1s"></div>
-      <div class="drop" style="left:20px;width:1px;height: 20px;animationDuration: 1s"></div>
-      <div class="drop" style="left:60px;width:1px;height: 20px;animationDuration: 1s"></div>
-      <div class="drop" style="left:4px;width:1px;height: 20px;animationDuration: 1s"></div>
-      <div class="drop" style="left:5px;width:1px;height: 20px;animationDuration: 1s"></div>
-      <div class="drop" style="left:6px;width:1px;height: 20px;animationDuration: 1s"></div>
-      <div class="drop" style="left:7px;width:1px;height: 20px;animationDuration: 1s"></div>
     </div>
   </div>
   </body>
@@ -17,8 +10,29 @@
 export default ({
   name: 'rainModule',
   setup() {
+    function rain() {
+      var cloud = document.querySelector('.cloud')
+      var e = document.createElement('div')
+      var left = Math.floor(Math.random() * 310)
+      var width = Math.floor(Math.random() * 5)
+      var height = Math.floor(Math.random() * 20)
+      var duration = Math.floor(Math.random() * 5 + 1)
+      e.classList.add('drop')
+      cloud.appendChild(e)
+      e.style.left = left + 'px'
+      e.style.width = width + 'px'
+      e.style.height = height + 'px'
+      e.style.animationDuration = duration + 's'
+      setTimeout(function () {
+        cloud.removeChild(e)
+      }, duration * 2000)
+    }
+
+    setInterval(function () {
+      rain()
+    }, 20)
     return {}
-  }
+  },
 })
 </script>
 <style scoped>
@@ -85,7 +99,7 @@ body {
   z-index: 1000;
 }
 
-.container .cloud .drop {
+/deep/.drop {
   position: absolute;
   top: 40px;
   background: #05a2eb;

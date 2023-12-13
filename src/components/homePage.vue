@@ -18,7 +18,7 @@
   </div>
   <div class="main_blog">
     <div class="blog_list">
-      <CssLab></CssLab>
+      <CssLab v-if="state.if_css"></CssLab>
     </div>
     <div class="blog_info">
       <a-card hoverable style="width: 300px; cursor: default;" class="info_card">
