@@ -10,7 +10,16 @@
 export default ({
   name: 'rainModule',
   setup() {
+    function getRandomRGB() {
+      const red = Math.floor(Math.random() * 256);
+      const green = Math.floor(Math.random() * 256);
+      const blue = Math.floor(Math.random() * 256);
+
+      return `rgb(${red}, ${green}, ${blue})`;
+    }
+
     function rain() {
+      const randomColor = getRandomRGB();
       var cloud = document.querySelector('.cloud')
       var e = document.createElement('div')
       var left = Math.floor(Math.random() * 310)
@@ -23,6 +32,7 @@ export default ({
       e.style.width = width + 'px'
       e.style.height = height + 'px'
       e.style.animationDuration = duration + 's'
+      e.style.backgroundColor = randomColor
       setTimeout(function () {
         cloud.removeChild(e)
       }, duration * 2000)
@@ -102,7 +112,6 @@ body {
 /deep/.drop {
   position: absolute;
   top: 40px;
-  background: #05a2eb;
   width: 2px;
   transform-origin: bottom;
   animation: animateDrop 2s linear infinite;
