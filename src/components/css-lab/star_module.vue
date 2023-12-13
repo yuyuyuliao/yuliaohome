@@ -132,8 +132,8 @@ export default ({
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 300px;
-  height: 300px;
+  width: 250px;
+  height: 250px;
   animation: animateColor 7.2s linear infinite;
 }
 
