@@ -8,12 +8,12 @@
   </header>
   <div class="top_bg">
     <div class="tog_glass">
-      <h1>
-        魚料の小屋
-      </h1>
-      <p style="font-size: 1.3rem;">
-        你喜欢百合吗 好巧 我也喜欢
-      </p>
+      <h1>魚料の小屋</h1>
+      <span style="font-size: 1.3rem;color: #f0f8ff; text-shadow: 0 0 5px #ffad77, 0 0 5px rgba(255, 208, 90, 0.85);">你喜欢百合吗 好巧 我也喜欢</span>
+      <span
+          style="font-size: 1rem; color: #f0f8ff; text-shadow: 0 0 5px #dd85ff, 0 0 5px rgba(181, 90, 255, 0.85);">
+        --对紫色没有抵抗力
+      </span>
     </div>
   </div>
   <div class="main_blog">
@@ -197,11 +197,6 @@ span {
   text-shadow: 0 0 5px #dd85ff, 0 0 5px rgba(181, 90, 255, 0.85);
 }
 
-.tog_glass p {
-  color: #f0f8ff;
-  text-shadow: 0 0 5px #ffad77, 0 0 5px rgba(255, 208, 90, 0.85);
-}
-
 .navbar {
   display: flex;
   padding: .7rem 1.5rem;
@@ -312,7 +307,7 @@ header {
   cursor: pointer;
 }
 
-.category-item span {
+.category-item h1 {
   display: flex;
   justify-content: space-between;
   align-items: center;
