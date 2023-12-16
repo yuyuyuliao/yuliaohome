@@ -11,7 +11,7 @@
     <a-card class="css-card" hoverable style="background-image: linear-gradient(to top, #9795f0 0%, #fbc8d4 100%);">
       <rotate3dxModule></rotate3dxModule>
     </a-card>
-    <a-card class="css-card" hoverable>
+    <a-card class="css-card" hoverable style="background-image: linear-gradient(to top, #9795f0 0%, #fbc8d4 100%);">
       <rotate3dyModule></rotate3dyModule>
     </a-card>
   </div>
