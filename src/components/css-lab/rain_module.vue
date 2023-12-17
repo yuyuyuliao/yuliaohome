@@ -1,10 +1,11 @@
 <template>
   <div class="container">
-    <div class="cloud">
-    </div>
+    <div class="cloud"></div>
   </div>
 </template>
 <script>
+import {onBeforeUnmount} from "vue";
+
 export default ({
   name: 'rainModule',
   setup() {
@@ -36,9 +37,13 @@ export default ({
       }, duration * 2000)
     }
 
-    setInterval(function () {
+
+    const intervalId = setInterval(function () {
       rain()
     }, 20)
+    onBeforeUnmount(() => {
+      clearInterval(intervalId);
+    });
     return {}
   },
 })
@@ -56,7 +61,7 @@ export default ({
 }
 
 .container .cloud {
-  top:25%;
+  top: 25%;
   position: relative;
   width: 320px;
   height: 100px;
