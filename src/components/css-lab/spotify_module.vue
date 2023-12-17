@@ -24,7 +24,7 @@
           src="../../assets/spotify_cover.png"
           ref="musicImage"
           @click="togglePlay"
-          :style="{ transform: `rotate(${rotation}deg)` }"
+          :style="{ transform: `rotate(${rotation}deg)`, cursor: 'pointer' }"
       />
     </div>
   </div>

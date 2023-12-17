@@ -18,10 +18,10 @@
   </div>
   <div class="main_blog">
     <div class="blog_list">
-      <CssLab v-if="state.if_css"></CssLab>
+      <router-view></router-view>
     </div>
     <div class="blog_info">
-      <a-card hoverable style="width: 300px; cursor: default;" class="info_card">
+      <a-card hoverable style="width: 300px;" class="info_card">
         <div class="person_info">
           <img
               alt="Icon"
@@ -64,6 +64,9 @@
             <li class="category-item" @click="to_css">
               <span class="category-name">CSS实验室</span>
             </li>
+            <li class="category-item" @click="to_mkd">
+              <span class="category-name">书房</span>
+            </li>
           </ul>
         </div>
         <a-divider style="color: #bec1ee ;border-top: 1px solid ;margin-top: 0;margin-bottom: 0;"/>
@@ -97,9 +100,7 @@
         <div v-if="state.if_css" class="tags" id="css_tags">
           <span class="tag" style="background-color: rgb(31,19,229);">按钮</span>
           <span class="tag" style="background-color: rgb(90,208,103);">雨水</span>
-          <span class="tag" style="background-color: rgb(90,208,103);">柑橘</span>
-          <span class="tag" style="background-color: rgb(33,37,30);">LCK</span>
-          <span class="tag" style="background-color: rgba(107,27,150,0.52);">arcaea</span>
+          <span class="tag" style="background-color: rgb(90,208,103);">星星</span>
         </div>
       </a-card>
     </div>
@@ -108,13 +109,12 @@
 
 <script>
 import SpotifyModule from "@/components/css-lab/spotify_module.vue";
-import CssLab from "@/components/css_lab.vue";
 import {reactive} from "vue";
+import router from "@/router";
 
 export default ({
   components: {
     SpotifyModule,
-    CssLab
   },
   name: 'HomePage',
   setup() {
@@ -139,11 +139,19 @@ export default ({
     function to_home() {
       state.if_home = true
       state.if_css = false
+      router.push({path: '/homePage'})
     }
 
     function to_css() {
       state.if_css = true
       state.if_home = false
+      router.push({path: '/homePage/CssLab'})
+    }
+
+    function to_mkd() {
+      state.if_css = true
+      state.if_home = false
+      router.push({path: '/homePage/MarkDown'})
     }
 
     return {
@@ -152,7 +160,8 @@ export default ({
       to_github,
       state,
       to_home,
-      to_css
+      to_css,
+      to_mkd
     }
   }
 });
@@ -275,6 +284,7 @@ header {
 }
 
 .info_card {
+  cursor: url(@/assets/cusr.png) 0 0,default;
   overflow: hidden;
   transition: all .3s;
   margin-left: 15px;
@@ -289,6 +299,10 @@ header {
 .blog_info {
   position: sticky;
   top: 30px;
+}
+
+.person_info {
+  text-align: center;
 }
 
 .category-list {

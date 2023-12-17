@@ -1,7 +1,9 @@
 import {createRouter, createWebHistory} from 'vue-router';
 
 // 导入你的组件
-import HomePage from './components/homePage.vue'
+import HomePage from './components/home_page.vue'
+import CssLab from "@/components/css_lab.vue";
+import markdownModule from "@/components/markdown_module.vue";
 // 使用Vue Router插件
 const router = createRouter({
   history: createWebHistory(),
@@ -12,10 +14,18 @@ const router = createRouter({
     },
     {
       path: '/homePage',
-      name: 'home',
-      component: HomePage
+      component: HomePage,
+      children: [
+        {
+          path: 'CssLab',
+          component: CssLab
+        },
+        {
+          path:'MarkDown',
+          component:markdownModule
+        }
+      ]
     }
   ]
 });
-
 export default router;
