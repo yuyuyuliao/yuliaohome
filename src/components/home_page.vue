@@ -284,7 +284,7 @@ header {
 }
 
 .info_card {
-  cursor: url(@/assets/cusr.png) 0 0,default;
+  cursor: url(@/assets/cusr.png) 0 0, default;
   overflow: hidden;
   transition: all .3s;
   margin-left: 15px;
@@ -329,5 +329,9 @@ header {
 
 .blog_list {
   width: 80%;
+}
+
+a {
+  text-decoration: none;
 }
 </style>
