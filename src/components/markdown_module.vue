@@ -1,32 +1,98 @@
 <template>
   <div>
     <div class="abstract-wrapper">
-      <div class="abstract-item">
-        <div class="title">
-          <a class="">spotify实现</a>
+      <div id="spotify">
+        <div class="abstract-item" @click="showSpotify">
+          <div class="title">
+            <a class="">spotify实现</a>
+          </div>
         </div>
+        <v-md-preview v-if="is_spotify_show" :text="spotifyMark"></v-md-preview>
       </div>
-      <div class="abstract-item">
-        <div class="title">
-          <a class="">星星旋转实现</a>
+      <div id="star-rotate">
+        <div class="abstract-item" @click="showStar">
+          <div class="title">
+            <a class="">星星旋转实现</a>
+          </div>
         </div>
+        <v-md-preview v-if="is_star_show" :text="starMark"></v-md-preview>
+      </div>
+      <div id="rain">
+        <div class="abstract-item" @click="showRain">
+          <div class="title">
+            <a class="">雨水实现</a>
+          </div>
+        </div>
+        <v-md-preview v-if="is_rain_show" :text="rainMark"></v-md-preview>
+      </div>
+      <div id="rotate3dx">
+        <div class="abstract-item" @click="showRotate3dx">
+          <div class="title">
+            <a class="">图片展示窗</a>
+          </div>
+        </div>
+        <v-md-preview v-if="is_rotate3dx_show" :text="rotate3dxModule"></v-md-preview>
+      </div>
+      <div id="rotate3dy">
+        <div class="abstract-item" @click="showRotate3dy">
+          <div class="title">
+            <a class="">图片转盘</a>
+          </div>
+        </div>
+        <v-md-preview v-if="is_rotate3dy_show" :text="rotate3dyModule"></v-md-preview>
       </div>
     </div>
-    <v-md-preview :text="markdownContent"></v-md-preview>
   </div>
 </template>
 <script>
+import rotate3dx_module from "@/components/css-lab/rotate3dx_module.vue";
+
 export default {
   name: 'markdownModule',
+  computed: {
+    rotate3dx_module() {
+      return rotate3dx_module
+    }
+  },
   components: {},
   data() {
     return {
-      markdownContent: '',
+      rainMark: '',
+      spotifyMark: '',
+      starMark: '',
+      rotate3dxModule:'',
+      rotate3dyModule:'',
+      is_rain_show: false,
+      is_star_show: false,
+      is_spotify_show: false,
+      is_rotate3dx_show: false,
+      is_rotate3dy_show: false,
     };
+  },
+  methods: {
+    showRain() {
+      this.is_rain_show = !this.is_rain_show;
+    },
+    showStar() {
+      this.is_star_show = !this.is_star_show;
+    },
+    showSpotify() {
+      this.is_spotify_show = !this.is_spotify_show;
+    },
+    showRotate3dx() {
+      this.is_rotate3dx_show = !this.is_rotate3dx_show;
+    },
+    showRotate3dy() {
+      this.is_rotate3dy_show = !this.is_rotate3dy_show;
+    },
   },
   created() {
     // 使用 require 导入本地文件
-    this.markdownContent = require('!raw-loader!./markdown/tt_mk.md')['default']
+    this.rainMark = require('!raw-loader!./markdown/rain_module.md')['default']
+    this.starMark = require('!raw-loader!./markdown/star_module.md')['default']
+    this.spotifyMark = require('!raw-loader!./markdown/spotify_module.md')['default']
+    this.rotate3dxModule = require('!raw-loader!./markdown/rotate3dx_module.md')['default']
+    this.rotate3dyModule = require('!raw-loader!./markdown/rotate3dy_module.md')['default']
   },
 };
 </script>

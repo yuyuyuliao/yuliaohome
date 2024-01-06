@@ -29,8 +29,6 @@
 </template>
 
 <script>
-
-
 let selectedIndex = 0;
 export default ({
   name: 'Rotate3dyModule',
