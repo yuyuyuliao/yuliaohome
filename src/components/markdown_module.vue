@@ -45,15 +45,9 @@
   </div>
 </template>
 <script>
-import rotate3dx_module from "@/components/css-lab/rotate3dx_module.vue";
 
 export default {
   name: 'markdownModule',
-  computed: {
-    rotate3dx_module() {
-      return rotate3dx_module
-    }
-  },
   components: {},
   data() {
     return {
